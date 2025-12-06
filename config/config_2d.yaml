@@ -1,0 +1,57 @@
+exp_dir: ../experiment
+exp_name: test_2d
+task: 2d_segmentation
+source: .
+swanlab: false
+seed: 42
+gpu: 0
+debug: true
+
+dataset:
+  img_size: [256, 256]
+  
+  images_dir: fake_data_2d/images
+  labels_dir: fake_data_2d/labels
+  
+  img_exts: [".png"]
+  lbl_exts: [".png"]
+  
+  n_fold: 2
+  batch_size: 2
+  num_workers: 0
+  shuffle: true
+  pin_memory: false
+
+model:
+  name: SwinUNETR # Reusing SwinUNETR but careful with 2D. 
+  # Actually SwinUNETR is 3D in MONAI by default unless spatial_dims=2 is passed.
+  # Our get_model factory hardcodes spatial_dims=3. 
+  # We need to fix get_model to support 2D if we want to use it for 2D.
+  # OR for this test, we can use a simple 2D model if available, 
+  # but likely the user wants to use SwinUNETR for 2D too or expects us to handle it.
+  # Let's update model_utils.py to handle 2D/3D config first! 
+  # But for now, let's assume we might fail if we don't fix it.
+  # Wait, the user said "model is model", "model utils is model utils". 
+  # I should probably check model_utils.py again.
+  
+  # Let's assume I will update model_utils.py to support 2D or use a different model name.
+  # For now, let's put SwinUNETR and expect to fix the factory.
+  in_channels: 1
+  out_channels: 2
+  feature_size: 12
+  use_checkpoint: false
+  spatial_dims: 2
+
+training:
+  max_epochs: 1
+  lr: 1e-4
+  weight_decay: 1e-5
+
+optimizer:
+  name: AdamW
+  lr: 1e-4
+  weight_decay: 1e-5
+
+scheduler:
+  name: CosineAnnealingLR
+  T_max: 1

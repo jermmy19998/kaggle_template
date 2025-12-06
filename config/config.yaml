@@ -1,0 +1,62 @@
+exp_dir: ../experiment
+exp_name: ves3d_run
+task: 3d_segmentation
+source: .
+swanlab: false
+seed: 728
+
+gpu: 0
+
+debug: false
+
+amp: false
+
+dataset:
+  volume_size: [320, 320, 320]
+  patch_size: [64, 64, 64]
+  stride: null
+  auto_stride: true
+
+  images_dir: ../data/train_images
+  labels_dir: ../data/train_labels
+  
+  # Optional: Custom extensions
+  # img_exts: [".nii", ".nii.gz"]
+  # lbl_exts: [".nii", ".nii.gz"]
+  
+  # Optional: CSV Override
+  # csv_path: null
+  # image_col: "image_path"
+  # label_col: "label_path"
+  
+  # Optional: Class Mapping (for classification)
+  # class_map: {"benign": 0, "malignant": 1}
+  
+  n_fold: 5
+  
+  batch_size: 2
+  num_workers: 8
+  shuffle: true
+  pin_memory: true
+
+model:
+  img_size: [64, 64, 64]
+  in_channels: 1
+  out_channels: 2
+  feature_size: 48
+  use_checkpoint: false
+  name: SwinUNETR
+
+training:
+  max_epochs: 300
+  lr: 1e-4
+  weight_decay: 1e-5
+
+optimizer:
+  name: AdamW
+  lr: 1e-4
+  weight_decay: 1e-5
+
+scheduler:
+  name: CosineAnnealingLR
+  T_max: 300

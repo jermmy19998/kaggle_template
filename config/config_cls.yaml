@@ -1,0 +1,46 @@
+exp_dir: ../experiment
+exp_name: test_cls
+task: classification
+source: .
+swanlab: false
+seed: 42
+gpu: 0
+debug: true
+
+dataset:
+  img_size: [224, 224]
+  
+  images_dir: fake_data_cls/images
+  labels_dir: fake_data_cls/labels
+  
+  img_exts: [".png"]
+  lbl_exts: [".txt"]
+  
+  n_fold: 2
+  batch_size: 2
+  num_workers: 0
+  shuffle: true
+  pin_memory: false
+
+model:
+  # For classification, SwinUNETR is a segmentation model. 
+  # We need a classification model (e.g. ResNet, ViT).
+  # I will need to update model_utils.py to support a classification model.
+  name: ResNet18 # Placeholder, will need to implement in factory
+  in_channels: 3 # RGB
+  out_channels: 2 # Classes
+  pretrained: false
+
+training:
+  max_epochs: 1
+  lr: 1e-4
+  weight_decay: 1e-5
+
+optimizer:
+  name: AdamW
+  lr: 1e-4
+  weight_decay: 1e-5
+
+scheduler:
+  name: CosineAnnealingLR
+  T_max: 1
